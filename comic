@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comic Book Library</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        header {
+            background: #222;
+            color: white;
+            padding: 15px;
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .comic-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        button {
+            padding: 8px;
+            margin-top: 10px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .rating {
+            color: orange;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Comic Book Library</h1>
+
+    <input type="text" id="searchBar"
+           placeholder="Search comics..."
+           onkeyup="searchComics()">
+
+    <select id="genreFilter" onchange="filterByGenre()">
+        <option value="all">All Genres</option>
+        <option value="Action">Action</option>
+        <option value="Fantasy">Fantasy</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+    </select>
+</header>
+
+<div id="comicContainer" class="comic-container"></div>
+
+<script>
+
+    const comics = [
+        {
+            title: "Spider-Man",
+            genre: "Action",
+            author: "Stan Lee",
+            year: 1962,
+            rating: "⭐⭐⭐⭐⭐",
+            description:
+            "Spider-Man is a superhero who protects New York City from dangerous villains using his spider-like powers, intelligence, and strong sense of responsibility."
+        },
+
+        {
+            title: "Batman",
+            genre: "Action",
+            author: "Bob Kane",
+            year: 1939,
+            rating: "⭐⭐⭐⭐⭐",
+            description:
+            "Batman is the Dark Knight of Gotham City who fights crime using advanced technology, detective skills, and martial arts."
+        },
+
+        {
+            title: "Harry Potter",
+            genre: "Fantasy",
+            author: "J.K. Rowling",
+            year: 1997,
+            rating: "⭐⭐⭐⭐",
+            description:
+            "Harry Potter is a young wizard who studies magic at Hogwarts School while battling dark forces and uncovering magical mysteries."
+        },
+
+        {
+            title: "Star Wars",
+            genre: "Sci-Fi",
+            author: "George Lucas",
+            year: 1977,
+            rating: "⭐⭐⭐⭐⭐",
+            description:
+            "Star Wars is an epic science-fiction adventure featuring Jedi warriors, galactic battles, and the struggle between good and evil."
+        }
+    ];
+
+    // Function to display comics
+    function displayComics(data) {
+
+        const container = document.getElementById("comicContainer");
+
+        container.innerHTML = "";
+
+        data.forEach(comic => {
+
+            container.innerHTML += `
+                <div class="card">
+
+                    <h2>${comic.title}</h2>
+
+                    <p>${comic.description}</p>
+
+                    <p><b>Genre:</b> ${comic.genre}</p>
+
+                    <p><b>Author:</b> ${comic.author}</p>
+
+                    <p><b>Release Year:</b> ${comic.year}</p>
+
+                    <p class="rating">${comic.rating}</p>
+
+                    <button onclick="showDetails('${comic.title}')">
+                        View Details
+                    </button>
+
+                </div>
+            `;
+        });
+    }
+
+    // Search comics
+    function searchComics() {
+
+        const searchValue =
+            document.getElementById("searchBar")
+            .value
+            .toLowerCase();
+
+        const filtered = comics.filter(comic =>
+            comic.title.toLowerCase().includes(searchValue)
+        );
+
+        displayComics(filtered);
+    }
+
+    // Filter by genre
+    function filterByGenre() {
+
+        const genre =
+            document.getElementById("genreFilter").value;
+
+        if (genre === "all") {
+
+            displayComics(comics);
+
+        } else {
+
+            const filtered =
+                comics.filter(comic => comic.genre === genre);
+
+            displayComics(filtered);
+        }
+    }
+
+    // Show comic details
+    function showDetails(title) {
+
+        const comic =
+            comics.find(c => c.title === title);
+
+        alert(
+            "Title: " + comic.title + "\n\n" +
+            "Genre: " + comic.genre + "\n" +
+            "Author: " + comic.author + "\n" +
+            "Release Year: " + comic.year + "\n" +
+            "Rating: " + comic.rating + "\n\n" +
+            comic.description
+        );
+    }
+
+    // Initial display
+    displayComics(comics);
+
+</script>
+
+</body>
+</html>
